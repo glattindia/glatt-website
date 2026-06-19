@@ -2,6 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---- Brand wordmark font (self-hosted) ---- */
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('./assets/fonts/Bebas_Neue/BebasNeue-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-brand-sand-dark bg-white px-4 py-2.5 text-brand-ink shadow-sm outline-none transition focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15;
+  }
+}
+
 html,
 body,
 #root {
@@ -10,4 +25,75 @@ body,
 
 body {
   margin: 0;
+}
+
+/* ---- Full-page scroll snapping ---- */
+/* Each landing section fills the viewport (below the sticky navbar). The
+   controlled glide is driven by JS (useSectionScroll); this proximity snap is a
+   gentle fallback for touch devices and anchor navigation. scroll-padding-top
+   offsets snapped sections to sit below the sticky navbar. */
+html {
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 80px;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+  }
+}
+
+/* ---- Intro animation ---- */
+@keyframes screwFall {
+  0% {
+    transform: translateY(var(--from)) rotate(var(--rot-from));
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(var(--to)) rotate(var(--rot-to));
+    opacity: 0.95;
+  }
+}
+
+@keyframes logoEmerge {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+    filter: blur(16px);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+.intro-screw {
+  opacity: 0;
+  animation-name: screwFall;
+  animation-timing-function: cubic-bezier(0.5, 0.05, 0.7, 0.4);
+  animation-fill-mode: both;
+}
+
+.intro-logo {
+  opacity: 0;
+  animation: logoEmerge 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-screw,
+  .intro-logo {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    opacity: 1;
+    filter: none;
+  }
 }
