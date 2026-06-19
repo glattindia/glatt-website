@@ -1,0 +1,6 @@
+# Code owners for the Glatt website.
+# The owner listed here must approve any pull request before it can be merged
+# (enforced by the "Require review from Code Owners" branch rule).
+
+# Default owner for everything in the repository:
+* @glattindia
