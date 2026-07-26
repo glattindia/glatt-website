@@ -33,9 +33,26 @@ body {
    gentle fallback for touch devices and anchor navigation. scroll-padding-top
    offsets snapped sections to sit below the sticky navbar. */
 html {
-  scroll-snap-type: y proximity;
   scroll-padding-top: 80px;
   scroll-behavior: smooth;
+}
+
+/* Desktop (fine pointer) uses the JS-controlled smooth glide in
+   useSectionScroll, so we deliberately leave CSS scroll-snap OFF there — an
+   active snap would interrupt the animation and make it jump straight to the
+   next section. Touch devices have no JS glide, so they get native mandatory
+   snapping for a reliable section-to-section feel. Sections are sized in dvh
+   (100dvh − navbar), which already tracks the area between the browser's top
+   AND bottom chrome, so they stay fully visible on browsers with both bars. */
+@media (pointer: coarse) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+  /* Firmly stop on every section so a single fling can't skip past one as the
+     browser's top/bottom chrome shows or hides and resizes the viewport. */
+  main > section {
+    scroll-snap-stop: always;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

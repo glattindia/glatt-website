@@ -23,7 +23,7 @@ export default function Products() {
   }, [open]);
 
   return (
-    <section id="products" className="flex min-h-[calc(100vh-80px)] snap-start flex-col justify-center bg-gradient-to-b from-stone-200 via-stone-300 to-stone-400 py-20 md:py-28">
+    <section id="products" className="flex min-h-[calc(100dvh-80px)] snap-start flex-col justify-center bg-gradient-to-b from-stone-200 via-stone-300 to-stone-400 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <div className="text-center">
           <h2 className="text-3xl font-bold tracking-tight text-brand-ink sm:text-4xl">
@@ -34,19 +34,19 @@ export default function Products() {
           </p>
         </div>
 
-        <div className="mt-14 grid items-center gap-10 md:grid-cols-2">
-          <div className="relative flex justify-center">
+        <div className="mt-14 grid items-stretch gap-10 md:grid-cols-2">
+          <div className="relative flex justify-center md:justify-start">
             <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-brand-primary-light/30 to-transparent blur-2xl" />
             <button
               type="button"
               onClick={() => setOpen(true)}
               aria-label="View screw images"
-              className="group relative cursor-zoom-in rounded-3xl outline-none focus-visible:ring-4 focus-visible:ring-brand-gold/40"
+              className="group relative cursor-zoom-in rounded-3xl bg-gradient-to-b from-white to-brand-sand p-4 shadow-sm outline-none focus-visible:ring-4 focus-visible:ring-brand-gold/40"
             >
               <img
                 src={screwImage}
                 alt="Glatt drywall screw"
-                className="relative w-72 max-w-full rounded-3xl bg-gradient-to-b from-white to-brand-sand object-contain p-6 shadow-sm drop-shadow-2xl transition-transform duration-300 group-hover:scale-105 sm:w-96"
+                className="relative w-64 max-w-full rounded-2xl object-contain drop-shadow-2xl transition-transform duration-300 group-hover:scale-105 sm:w-80"
               />
               <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-ink/80 px-3 py-1 text-xs font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 Click to enlarge
@@ -54,7 +54,7 @@ export default function Products() {
             </button>
           </div>
 
-          <article className="rounded-2xl border border-brand-sand-dark bg-gradient-to-b from-white to-brand-sand p-8 shadow-sm">
+          <article className="flex h-full flex-col justify-center rounded-2xl border border-brand-sand-dark bg-gradient-to-b from-white to-brand-sand p-8 shadow-sm">
             <h3 className="text-2xl font-semibold text-brand-ink">
               {product.name}
             </h3>
@@ -71,6 +71,12 @@ export default function Products() {
               ))}
             </ul>
           </article>
+        </div>
+
+        <div className="mt-10 rounded-2xl border border-dashed border-brand-sand-dark bg-white/50 p-6 text-center shadow-sm">
+          <p className="text-base font-medium text-stone-600">
+            We are adding more products to our inventory, check back soon.
+          </p>
         </div>
       </div>
 
@@ -100,14 +106,14 @@ export default function Products() {
                 <img
                   src={screwImage}
                   alt="Glatt drywall screw"
-                  className="max-h-72 w-full object-contain"
+                  className="max-h-72 w-full rounded-xl object-contain"
                 />
               </div>
               <div className="flex items-center justify-center rounded-2xl bg-brand-sand p-6">
                 <img
                   src={screwDrawing}
                   alt="Glatt drywall screw technical drawing"
-                  className="max-h-72 w-full object-contain"
+                  className="max-h-72 w-full rounded-xl object-contain"
                 />
               </div>
             </div>

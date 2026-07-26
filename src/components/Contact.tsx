@@ -2,12 +2,12 @@ import { contact } from '../data/site';
 
 export default function Contact() {
   return (
-    <section id="contact" className="flex min-h-[calc(100vh-80px)] snap-start flex-col justify-center bg-brand-ink py-20 text-white md:py-28">
+    <section id="contact" className="flex min-h-[calc(100dvh-80px)] snap-start flex-col justify-center bg-brand-ink py-20 text-white md:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid gap-12 md:grid-cols-2">
           <div>
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Get in Touch
+              Contact Us
             </h2>
             <p className="mt-4 max-w-md text-lg text-stone-300">
               Have a question, a bulk order or a project enquiry? Reach out to{' '}
@@ -18,7 +18,7 @@ export default function Contact() {
               href="#quote"
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-gold px-6 py-3 text-sm font-semibold text-brand-ink shadow-lg shadow-black/20 transition-transform hover:scale-105 hover:bg-brand-gold-dark"
             >
-              Contact Us
+              Have an Enquiry?
               <span aria-hidden="true">&rarr;</span>
             </a>
           </div>

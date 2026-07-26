@@ -6,18 +6,18 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[calc(100vh-80px)] snap-start flex-col justify-center overflow-hidden bg-gradient-to-b from-white via-stone-100 to-stone-200"
+      className="relative flex min-h-[calc(100dvh-80px)] snap-start flex-col justify-center overflow-hidden bg-gradient-to-b from-white via-stone-100 to-stone-200"
     >
       {/* Decorative brand artwork behind the landing content */}
       <img
         src={bottomDesign}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 w-full select-none opacity-10 brightness-0"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full select-none object-cover object-bottom opacity-10 brightness-0"
       />
 
       <div className="relative z-10 flex flex-col items-center">
-        <div className="w-full bg-brand-ink/[0.02] py-16 backdrop-blur-sm ring-1 ring-brand-ink/5">
+        <div className="w-full bg-white/40 py-16 ring-1 ring-brand-ink/5">
           <div className="mx-auto max-w-4xl px-6 text-center">
             <Logo className="mx-auto h-64 w-auto object-contain drop-shadow-sm sm:h-80 lg:h-96" />
             <p className="mx-auto -mt-4 max-w-xl text-lg text-stone-600">
