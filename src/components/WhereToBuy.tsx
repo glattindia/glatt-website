@@ -27,7 +27,7 @@ export default function WhereToBuy() {
   return (
     <section
       id="where-to-buy"
-      className="flex min-h-[calc(100vh-80px)] snap-start flex-col justify-center bg-gradient-to-b from-white via-stone-100 to-stone-200 py-12 md:py-16"
+      className="flex min-h-[calc(100dvh-80px)] snap-start flex-col justify-center bg-gradient-to-b from-white via-stone-100 to-stone-200 py-12 md:py-16"
     >
       <div className="mx-auto w-full max-w-6xl px-6">
         <div className="text-center">

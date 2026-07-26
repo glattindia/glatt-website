@@ -70,11 +70,11 @@ export default function QuoteForm() {
   }
 
   return (
-    <section id="quote" className="flex min-h-[calc(100vh-80px)] snap-start flex-col justify-center bg-gradient-to-b from-stone-200 via-stone-300 to-stone-400 py-20 md:py-28">
+    <section id="quote" className="flex min-h-[calc(100dvh-80px)] snap-start flex-col justify-center bg-gradient-to-b from-stone-200 via-stone-300 to-stone-400 py-20 md:py-28">
       <div className="mx-auto max-w-3xl px-6">
         <div className="text-center">
           <h2 className="text-3xl font-bold tracking-tight text-brand-ink sm:text-4xl">
-            Contact Us
+            Have an Enquiry?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-stone-600">
             {FORMSPREE_ENDPOINT

@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Static marketing website for Glatt.",
+  "description": "Glatt India",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
