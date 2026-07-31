@@ -72,12 +72,6 @@ export default function Products() {
             </ul>
           </article>
         </div>
-
-        <div className="mt-10 rounded-2xl border border-dashed border-brand-sand-dark bg-white/50 p-6 text-center shadow-sm">
-          <p className="text-base font-medium text-stone-600">
-            We are adding more products to our inventory, check back soon.
-          </p>
-        </div>
       </div>
 
       {open && (
