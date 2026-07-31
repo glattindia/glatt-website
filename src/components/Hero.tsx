@@ -19,6 +19,7 @@ export default function Hero() {
       <div className="relative z-10 flex flex-col items-center">
         <div className="w-full bg-white/40 py-16 ring-1 ring-brand-ink/5">
           <div className="mx-auto max-w-4xl px-6 text-center">
+            <h1 className="sr-only">Glatt — Decorative Screws &amp; Fasteners</h1>
             <Logo className="mx-auto h-64 w-auto object-contain drop-shadow-sm sm:h-80 lg:h-96" />
             <p className="mx-auto -mt-4 max-w-xl text-lg text-stone-600">
               {brand.description}
