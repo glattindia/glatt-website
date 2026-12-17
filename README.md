@@ -1,8 +1,10 @@
 # Glatt Website
 
 Static marketing website for **Glatt**, built with Vite, React, TypeScript,
-Tailwind CSS and React Router. The current landing page is an
-**Under Construction** placeholder.
+Tailwind CSS and React Router. The homepage opens with the original Glatt
+logo-led screen, followed by the “Hold It Together” showcase on scroll.
+Sections snap below the sticky header. If a section is taller than the
+available viewport, its remaining content can be scrolled before advancing.
 
 ## Tech stack
 
