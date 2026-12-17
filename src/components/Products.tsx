@@ -23,74 +23,88 @@ export default function Products() {
   }, [open]);
 
   return (
-    <section id="products" className="flex min-h-[calc(100dvh-80px)] snap-start flex-col justify-center bg-gradient-to-b from-stone-200 via-stone-300 to-stone-400 py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-brand-ink sm:text-4xl">
-            Our Products
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-stone-600">
-            Fasteners engineered for strength, precision and a clean finish.
+    <section id="products" className="site-section relative flex flex-col justify-center overflow-hidden bg-[#f2efe7] py-[clamp(1.5rem,5dvh,4rem)]">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-1/2 h-[34rem] w-[34rem] -translate-y-1/2 rounded-full border border-brand-ink/5" />
+      <div className="relative mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12">
+        <div className="mb-4 flex items-end justify-between gap-6 border-b border-brand-ink/15 pb-4 lg:mb-6 lg:pb-5">
+          <div>
+            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-gold-dark">The collection · 01</p>
+            <h2 className="font-brand text-5xl uppercase leading-none tracking-tight text-brand-ink sm:text-7xl">
+              Made to hold.
+            </h2>
+          </div>
+          <p className="hidden max-w-xs pb-1 text-sm leading-6 text-stone-600 sm:block">
+            Purpose-built fasteners where strength meets a clean, considered finish.
           </p>
         </div>
 
-        <div className="mt-14 grid items-stretch gap-10 md:grid-cols-2">
-          <div className="relative flex justify-center md:justify-start">
-            <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-brand-primary-light/30 to-transparent blur-2xl" />
+        <div className="grid items-stretch gap-4 md:grid-cols-[1.05fr_0.95fr] lg:gap-6">
+          <div className="relative flex items-center justify-center overflow-hidden rounded-[1.75rem] bg-[#ded6c3] p-5 lg:p-8">
+            <div aria-hidden="true" className="absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(17,17,17,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(17,17,17,.08)_1px,transparent_1px)] [background-size:32px_32px]" />
+            <span className="absolute left-6 top-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-ink/60">Glatt / Drywall series</span>
+            <span className="absolute bottom-6 left-6 font-brand text-5xl text-brand-ink/10">01</span>
             <button
               type="button"
               onClick={() => setOpen(true)}
               aria-label="View screw images"
-              className="group relative cursor-zoom-in rounded-3xl bg-gradient-to-b from-white to-brand-sand p-4 shadow-sm outline-none focus-visible:ring-4 focus-visible:ring-brand-gold/40"
+              className="group relative z-10 flex h-full w-full cursor-zoom-in items-center justify-center rounded-2xl outline-none focus-visible:ring-4 focus-visible:ring-brand-gold/50"
             >
               <img
                 src={screwImage}
                 alt="Glatt drywall screw"
-                className="relative w-64 max-w-full rounded-2xl object-contain drop-shadow-2xl transition-transform duration-300 group-hover:scale-105 sm:w-80"
+                className="relative max-h-[min(10rem,21dvh)] aspect-square w-auto max-w-[min(70%,24rem)] rounded-[12%] object-contain drop-shadow-[0_24px_20px_rgba(17,17,17,0.2)] transition-transform duration-500 group-hover:scale-105 md:max-h-[min(20rem,36dvh)]"
               />
-              <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-ink/80 px-3 py-1 text-xs font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                Click to enlarge
+              <span className="pointer-events-none absolute bottom-0 right-0 rounded-full bg-brand-ink px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                View details&nbsp; +
               </span>
             </button>
           </div>
 
-          <article className="flex h-full flex-col justify-center rounded-2xl border border-brand-sand-dark bg-gradient-to-b from-white to-brand-sand p-8 shadow-sm">
-            <h3 className="text-2xl font-semibold text-brand-ink">
-              {product.name}
-            </h3>
-            <p className="mt-3 text-stone-600">{product.description}</p>
-            <ul className="mt-6 space-y-2">
-              {product.specs.map((spec) => (
-                <li
-                  key={spec}
-                  className="flex items-center gap-2 text-sm text-stone-700"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-brand-gold" />
-                  {spec}
-                </li>
-              ))}
-            </ul>
+          <article className="flex flex-col justify-between rounded-[1.75rem] bg-brand-ink p-5 text-white lg:p-9">
+            <div>
+              <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-gold-light">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand-gold" />
+                Featured fastener
+              </span>
+              <h3 className="mt-3 font-brand text-4xl uppercase leading-[0.9] text-white lg:mt-5 lg:text-6xl">
+                {product.name}
+              </h3>
+              <p className="mt-3 max-w-md text-sm leading-6 text-stone-300 lg:mt-5">
+                {product.description}
+              </p>
+            </div>
+            <div className="mt-4 border-t border-white/15 pt-3 lg:mt-8 lg:pt-5">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-gold-light lg:mb-4">Product specifications</p>
+              <ul className="grid grid-cols-2 gap-x-3 gap-y-1 lg:gap-x-4 lg:gap-y-3">
+                {product.specs.map((spec, index) => (
+                  <li key={spec} className="flex items-center gap-3 text-xs text-stone-200">
+                    <span className="font-brand text-xl text-brand-gold">{String(index + 1).padStart(2, '0')}</span>
+                    {spec}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </article>
         </div>
       </div>
 
       {open && (
         <div
-          className="fixed inset-0 z-[120] flex items-center justify-center bg-brand-ink/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-brand-ink/85 p-4 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
           aria-label={`${product.name} images`}
           onClick={() => setOpen(false)}
         >
           <div
-            className="relative w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="relative w-full max-w-3xl overflow-hidden rounded-[1.75rem] bg-[#f2efe7] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close"
-              className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-stone-600 shadow transition-colors hover:bg-white hover:text-brand-ink"
+              className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-brand-ink text-xl text-white shadow transition-colors hover:bg-brand-gold hover:text-brand-ink"
             >
               &times;
             </button>
@@ -113,7 +127,7 @@ export default function Products() {
             </div>
 
             <div className="px-6 pb-6 text-center sm:px-8">
-              <h3 className="text-xl font-semibold text-brand-ink">
+              <h3 className="font-brand text-3xl uppercase text-brand-ink">
                 {product.name}
               </h3>
             </div>

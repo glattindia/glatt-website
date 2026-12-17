@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import IntroOverlay from '../components/IntroOverlay';
 import Navbar from '../components/Navbar';
+import Landing from '../components/Landing';
 import Hero from '../components/Hero';
 import Products from '../components/Products';
 import WhereToBuy from '../components/WhereToBuy';
@@ -31,6 +32,7 @@ export default function Home() {
       {showIntro && <IntroOverlay onFinish={finishIntro} />}
       <Navbar />
       <main>
+        <Landing />
         <Hero />
         <Products />
         <WhereToBuy />
